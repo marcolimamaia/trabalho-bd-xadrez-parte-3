@@ -7,6 +7,12 @@ DELETE FROM JOGA WHERE NumAssoc = 101 AND CodJogo = 1;
 -- Restrição 2: árbitro 202 (Índia) no jogo 2 com jogador 103 (Índia)
 UPDATE JOGO SET NumAssoc = 202 WHERE CodJogo = 2;
 
+-- Restrição 3: adicionar jogador sem jogo
+BEGIN;
+INSERT INTO PARTICIPANTE (NumAssoc, NomeAssoc, Endereco, TelContato, NumPais) VALUES (105, 'Jogador Teste', 'Rua B, 20', '11-9999-9999', 1);
+INSERT INTO JOGADOR (NumAssoc, Nivel) VALUES (105, 7);
+COMMIT;
+
 -- Restrição 3: apagar único jogo do árbitro 202
 DELETE FROM JOGO WHERE CodJogo = 3;
 
